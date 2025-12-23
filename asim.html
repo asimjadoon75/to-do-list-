@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeNova Studio - Modern Web Dev Platform</title>
+    <link rel="stylesheet" href="asim.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">⚡ CodeNova Studio</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#playground">Playground</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#notes">Notes</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to CodeNova Studio</h1>
+            <p>Your Ultimate Platform for Learning & Experimenting with Web Development</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('playground')">Start Coding</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('tools')">Explore Tools</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSS Playground -->
+    <div class="container" id="playground">
+        <h2 class="section-title fade-in">🎨 Live CSS Playground</h2>
+        <div class="playground-section fade-in">
+            <div class="glass-card">
+                <div class="code-editor">
+                    <label>HTML Code:</label>
+                    <textarea id="htmlCode" placeholder="Enter HTML here..."><div class="box">Hello CodeNova!</div></textarea>
+                </div>
+                <div class="code-editor" style="margin-top: 1rem;">
+                    <label>CSS Code:</label>
+                    <textarea id="cssCode" placeholder="Enter CSS here...">.box {
+  padding: 20px;
+  background: linear-gradient(135deg, #00d4ff, #b721ff);
+  color: white;
+  text-align: center;
+  border-radius: 10px;
+  font-size: 24px;
+}</textarea>
+                </div>
+            </div>
+            <div class="glass-card">
+                <h3 style="color: var(--neon-blue); margin-bottom: 1rem;">Live Preview:</h3>
+                <div class="preview-box" id="preview"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="tools">
+        <h2 class="section-title fade-in">🛠️ Interactive JavaScript Tools</h2>
+        <div class="tools-grid fade-in">
+           
+            <div class="glass-card tool-card">
+                <h3>💻 Calculator</h3>
+                <div class="calculator">
+                    <div class="calc-display" id="calcDisplay">0</div>
+                    <button class="calc-btn" onclick="appendToCalc('7')">7</button>
+                    <button class="calc-btn" onclick="appendToCalc('8')">8</button>
+                    <button class="calc-btn" onclick="appendToCalc('9')">9</button>
+                    <button class="calc-btn operator" onclick="appendToCalc('/')">/</button>
+                    <button class="calc-btn" onclick="appendToCalc('4')">4</button>
+                    <button class="calc-btn" onclick="appendToCalc('5')">5</button>
+                    <button class="calc-btn" onclick="appendToCalc('6')">6</button>
+                    <button class="calc-btn operator" onclick="appendToCalc('*')">×</button>
+                    <button class="calc-btn" onclick="appendToCalc('1')">1</button>
+                    <button class="calc-btn" onclick="appendToCalc('2')">2</button>
+                    <button class="calc-btn" onclick="appendToCalc('3')">3</button>
+                    <button class="calc-btn operator" onclick="appendToCalc('-')">-</button>
+                    <button class="calc-btn" onclick="appendToCalc('0')">0</button>
+                    <button class="calc-btn" onclick="appendToCalc('.')">.</button>
+                    <button class="calc-btn operator" onclick="calculateResult()">=</button>
+                    <button class="calc-btn operator" onclick="appendToCalc('+')">+</button>
+                    <button class="calc-btn operator" onclick="clearCalc()" style="grid-column: 1 / -1;">Clear</button>
+                </div>
+            </div>
+
+            
+            <div class="glass-card tool-card">
+                <h3>🔢 Counter</h3>
+                <div class="counter-display" id="counterDisplay">0</div>
+                <div class="counter-buttons">
+                    <button class="btn btn-primary" onclick="incrementCounter()">+ Increment</button>
+                    <button class="btn btn-secondary" onclick="decrementCounter()">- Decrement</button>
+                    <button class="btn btn-secondary" onclick="resetCounter()">↻ Reset</button>
+                </div>
+            </div>
+
+           
+            <div class="glass-card tool-card">
+                <h3>🌓 Theme Mode</h3>
+                <p style="margin: 1rem 0;">Current Theme: <span id="themeStatus">Dark Mode</span></p>
+                <div class="theme-toggle">
+                    <span>🌙 Dark</span>
+                    <div class="toggle-switch" id="themeToggle" onclick="toggleTheme()"></div>
+                    <span>☀️ Light</span>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">Toggle to switch between themes</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="notes">
+        <h2 class="section-title fade-in">📝 Smart Notes Panel</h2>
+        <div class="glass-card fade-in">
+        <h3 style="color: var(--neon-purple); margin-bottom: 1rem;">Add Your Notes</h3>
+         <input type="text" class="note-input" id="noteInput" placeholder="Type your note here..." onkeypress="handleNoteKeyPress(event)">           
+          <button class="btn btn-primary" onclick="addNote()">Add Note</button>
+            <div class="notes-panel">
+                <h4 style="margin-bottom: 1rem; color: var(--neon-blue);">Your Notes:</h4>
+                <div class="notes-list" id="notesList"></div>
+            </div>
+        </div>
+    </div>
+
+ 
+    <footer class="footer">
+        <p>⚡ CodeNova Studio 2025 | Built with ❤️ by Developers, asim & zain </p>
+        <p style="margin-top: 0.5rem; color: var(--text-secondary);">Learn • Code • Create</p>
+    </footer>
+
+    <script src="asim.js"></script>
+</body>
+</html>
